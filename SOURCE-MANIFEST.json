@@ -1,0 +1,153 @@
+{
+  "date": "2026-10-09",
+  "project": "windows-live-island",
+  "runtime_verified": false,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 143,
+      "sha256": "0688e2dd599f83639407eec03e1bfeaa9886111cb5b87c17c8e75502a26df326"
+    },
+    {
+      "path": "AgentEventMonitor.cs",
+      "bytes": 4389,
+      "sha256": "c6b80ea47e8ccd8019140efbbd2e994aaafeaa6bbbd58718300bf9f9938b23dc"
+    },
+    {
+      "path": "AgentState.cs",
+      "bytes": 3166,
+      "sha256": "947da3715a1df0d1dc415d8d925463b868874825434432c64e01648fe943bc9e"
+    },
+    {
+      "path": "app.manifest",
+      "bytes": 610,
+      "sha256": "cefc138b029a564428a976604a38381080c5ba000ef0ee547f0ca6506f7bb32b"
+    },
+    {
+      "path": "App.xaml",
+      "bytes": 386,
+      "sha256": "f9afb31b8236c88d44eee9c55c3aa22bb1e2173e7efab31fe13411e81781036b"
+    },
+    {
+      "path": "App.xaml.cs",
+      "bytes": 223,
+      "sha256": "2cfb0226a2abb55da50f1a8842015afe0d33f4f4ec6fc147c4d819b4c3cb0142"
+    },
+    {
+      "path": "AssemblyInfo.cs",
+      "bytes": 643,
+      "sha256": "3fac2af92385f676e9a941befd23fe38f0a5fa6167d4a3a88f07e730c5595ca3"
+    },
+    {
+      "path": "emit-agent-event.ps1",
+      "bytes": 995,
+      "sha256": "254452a34f6f6130b12b1b88af1fc25406902c1e99c3a4763414694091fb28b0"
+    },
+    {
+      "path": "install-0.5-elevated.ps1",
+      "bytes": 1441,
+      "sha256": "39c2dd3c716b9ffcd3bb5e263ab2d0ac924b8be4271d9389377579a52c6b5034"
+    },
+    {
+      "path": "install-elevated.ps1",
+      "bytes": 1636,
+      "sha256": "33eeb5dcbce340637413fe1f4a5beac7aa113d096c07b539d1ad4d2d052194b0"
+    },
+    {
+      "path": "LiveIsland.Probe.csproj",
+      "bytes": 768,
+      "sha256": "f488dfb1d18ee39d70f2a5271b6fdd9d5a564d86abc9d1f16a2a5cd7f58d3f7a"
+    },
+    {
+      "path": "LiveIslandSettings.cs",
+      "bytes": 1147,
+      "sha256": "dcca0f7f580b23da5ceae346d2a3ed7eab098e02af683c2ff9dc2bf03d6cb827"
+    },
+    {
+      "path": "LocalAppDataPaths.cs",
+      "bytes": 829,
+      "sha256": "9d857dc0d41c7c351e0049f258b8f91bda1d1869948fbd66da15be873590b50c"
+    },
+    {
+      "path": "MainWindow.xaml",
+      "bytes": 9152,
+      "sha256": "24ed9038541d531eacdfee29d4356d7e58e095bd812adcfc011793e07888a4d2"
+    },
+    {
+      "path": "MainWindow.xaml.cs",
+      "bytes": 27410,
+      "sha256": "2ae03e74d78d2304977103fdc55f6da429c638a8d612e49293a393de33ece262"
+    },
+    {
+      "path": "NotificationListenerService.cs",
+      "bytes": 4694,
+      "sha256": "696a6b42492cb993fa7558537f909f5e8749408eb8baefcf38af02d2f0228810"
+    },
+    {
+      "path": "Package/AppxManifest.xml",
+      "bytes": 1692,
+      "sha256": "2cdc7a1ebe73a0ad72b547ea89c42cb8a4aca94561625744d12bff8b875d8552"
+    },
+    {
+      "path": "Package/Assets/Square150x150Logo.png",
+      "bytes": 1275,
+      "sha256": "bcf9a8e2816b32673c2a660eaa490d87352489dad1718195aa458abbef86364b"
+    },
+    {
+      "path": "Package/Assets/Square44x44Logo.png",
+      "bytes": 469,
+      "sha256": "5caf9f8d2c89529440a3350fa747a3e75628d532b9c07961537cc45db6a8549c"
+    },
+    {
+      "path": "Package/Assets/StoreLogo.png",
+      "bytes": 504,
+      "sha256": "34578458df91f0f54a7850cff564e0711047cdde4859185f1bf6fc6d21e0a240"
+    },
+    {
+      "path": "PrivacyStateMonitor.cs",
+      "bytes": 3670,
+      "sha256": "d66ce8ec74c5707d9d4c1c7bb6680d2dc53930f26ddd82d5cd0010d35b59e851"
+    },
+    {
+      "path": "PUBLIC-ARCHIVE.md",
+      "bytes": 753,
+      "sha256": "cf261d1ea7a7f579bc23f321c5b545095bd6fccfcb8193656cf48bcf7c912cb7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2032,
+      "sha256": "736adb0eb69a5cd88866033cbb2960277f75cb098d1a4c827d56060730a0cc0d"
+    },
+    {
+      "path": "test-toast.ps1",
+      "bytes": 1196,
+      "sha256": "b9b7806fddd0e1e72673dca4973349e6ae6cc7ce4410e34c7fbe16f22537abf6"
+    },
+    {
+      "path": "wechat-monitor.ps1",
+      "bytes": 6110,
+      "sha256": "a10e15f27eef6ba0a2fd6e40849d5a0a4177493c339e6d2d98c88aa9ff3dddd6"
+    },
+    {
+      "path": "WechatOcrPreviewService.cs",
+      "bytes": 7074,
+      "sha256": "f1b84c398647ae5b0b99e726b218fa35efe81a188cadbdb3b16b1c46715f8a57"
+    },
+    {
+      "path": "WechatTaskbarMonitor.cs",
+      "bytes": 4518,
+      "sha256": "061e90be048aee8af64c77ca8d7451d336cb769a348f44b4fa07c5266912570a"
+    }
+  ],
+  "omitted": [],
+  "modified": [
+    {
+      "path": "install-0.5-elevated.ps1",
+      "reason": "machine path made generic or relative"
+    },
+    {
+      "path": "install-elevated.ps1",
+      "reason": "machine path made generic or relative"
+    }
+  ]
+}

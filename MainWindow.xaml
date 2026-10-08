@@ -1,0 +1,152 @@
+<Window x:Class="LiveIsland.Probe.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Live Island Probe"
+        Width="96"
+        Height="28"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowActivated="False"
+        ShowInTaskbar="False"
+        SizeToContent="Manual"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Loaded="Window_Loaded"
+        Closed="Window_Closed"
+        MouseEnter="Window_MouseEnter"
+        MouseLeave="Window_MouseLeave">
+    <Window.Resources>
+        <SolidColorBrush x:Key="IslandBackground" Color="#121416" />
+        <SolidColorBrush x:Key="PrimaryText" Color="#FFF7F8FA" />
+        <SolidColorBrush x:Key="SecondaryText" Color="#FFADB5BB" />
+    </Window.Resources>
+
+    <Border x:Name="IslandShell"
+            Background="{StaticResource IslandBackground}"
+            CornerRadius="8"
+            ClipToBounds="True"
+            ContextMenuOpening="IslandShell_ContextMenuOpening">
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="模拟微信消息" Click="SimulateMessage_Click" />
+                <MenuItem Header="模拟连续消息" Click="SimulateQueue_Click" />
+                <MenuItem Header="模拟隐私状态" Click="SimulatePrivacy_Click" />
+                <MenuItem Header="模拟 Agent 状态" Click="SimulateAgentStates_Click" />
+                <Separator />
+                <MenuItem Header="打开动态总览" Click="OpenOverview_Click" />
+                <MenuItem x:Name="DoNotDisturbMenuItem" Header="勿扰模式（仅保留需处理事项）" IsCheckable="True" Click="DoNotDisturb_Click" />
+                <Separator />
+                <MenuItem x:Name="WechatOcrPreviewMenuItem"
+                          Header="启用微信正文预览（仅本地 OCR）"
+                          IsCheckable="True"
+                          ToolTip="仅识别可见的微信会话列表；不保存截图、不读取聊天数据库"
+                          Click="WechatOcrPreview_Click" />
+                <MenuItem Header="测试微信正文预览" Click="TestWechatOcrPreview_Click" />
+                <Separator />
+                <MenuItem Header="重新申请通知权限" Click="RequestAccess_Click" />
+                <MenuItem Header="退出" Click="Exit_Click" />
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Grid>
+            <StackPanel x:Name="IdlePanel"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        MouseLeftButtonUp="IdlePanel_Click"
+                        ToolTip="单击查看动态总览">
+                <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="#FF62D390" Margin="0,0,12,0" />
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="2" Height="5" Background="#FFAAB1B7" CornerRadius="1" Margin="0,0,3,0" />
+                    <Border Width="2" Height="10" Background="#FFAAB1B7" CornerRadius="1" Margin="0,0,3,0" />
+                    <Border Width="2" Height="7" Background="#FFAAB1B7" CornerRadius="1" />
+                </StackPanel>
+                <Border x:Name="IdleCountBadge" Visibility="Collapsed" Background="#FF2D3237" CornerRadius="8" Padding="5,1" Margin="9,0,0,0">
+                    <TextBlock x:Name="IdleCountText" Foreground="{StaticResource PrimaryText}" FontSize="10" FontWeight="SemiBold" />
+                </Border>
+            </StackPanel>
+
+            <Grid x:Name="MessagePanel" Visibility="Collapsed" Margin="14,12" MouseLeftButtonUp="MessagePanel_Click">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="44" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="AppIconBackground" Width="40" Height="40" CornerRadius="8" Background="#FF1AAD19" VerticalAlignment="Center">
+                    <TextBlock x:Name="AppIconText" Text="微" Foreground="White" FontSize="16" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <Grid Grid.Column="1" Margin="10,0,10,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="20" />
+                        <RowDefinition Height="20" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <TextBlock x:Name="AppNameText" Foreground="{StaticResource SecondaryText}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <TextBlock x:Name="StateText" Foreground="#FF8FD3FF" FontSize="11" Margin="0,0,8,0" />
+                            <TextBlock x:Name="TimeText" Foreground="{StaticResource SecondaryText}" FontSize="12" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="TitleText" Grid.Row="1" Foreground="{StaticResource PrimaryText}" FontSize="14"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="BodyText" Grid.Row="2" Foreground="#FFDCE0E3" FontSize="13"
+                               TextTrimming="CharacterEllipsis" />
+                </Grid>
+
+                <Grid Grid.Column="2" VerticalAlignment="Center">
+                    <Button x:Name="QueueButton" Width="34" Height="26" Padding="0" BorderThickness="0"
+                            Background="#FF2D3237" Foreground="White" FontSize="12" Visibility="Collapsed"
+                            Click="QueueButton_Click" />
+                    <Button x:Name="CloseButton" Width="30" Height="30" Padding="0" BorderThickness="0"
+                            Background="Transparent" Foreground="#FFC9CFD4" FontSize="18" Content="×"
+                            ToolTip="关闭" Click="CloseButton_Click" />
+                </Grid>
+            </Grid>
+
+            <Grid x:Name="PrivatePanel" Visibility="Collapsed" Margin="12,9">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="36" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="22" />
+                </Grid.ColumnDefinitions>
+                <Border Width="34" Height="34" CornerRadius="7" Background="#FF1AAD19">
+                    <TextBlock x:Name="PrivateIconText" Text="微" Foreground="White" FontSize="14" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="PrivateSourceText" Foreground="{StaticResource PrimaryText}" FontSize="13"
+                               FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="内容已隐藏" Foreground="{StaticResource SecondaryText}" FontSize="11" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="●" Foreground="#FF9EA6AC" FontSize="10"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" ToolTip="隐私模式" />
+            </Grid>
+
+            <Grid x:Name="OverviewPanel" Visibility="Collapsed" Margin="14,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="22" />
+                </Grid.RowDefinitions>
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="动态总览" Foreground="{StaticResource PrimaryText}" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock x:Name="OverviewSummaryText" Foreground="{StaticResource SecondaryText}" FontSize="11" Margin="9,3,0,0" />
+                    </StackPanel>
+                    <Button HorizontalAlignment="Right" Width="30" Height="26" Padding="0" BorderThickness="0"
+                            Background="Transparent" Foreground="#FFC9CFD4" FontSize="18" Content="×" Click="CloseOverview_Click" />
+                </Grid>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="OverviewList" />
+                </ScrollViewer>
+                <TextBlock Grid.Row="2" Text="仅保留本次运行期间的摘要；不会保存聊天正文" Foreground="{StaticResource SecondaryText}" FontSize="10" VerticalAlignment="Bottom" />
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
